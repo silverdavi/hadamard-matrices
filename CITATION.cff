@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Explicit Hadamard matrices at open orders"
+message: "Please cite this repository if you use the verified matrices."
+type: software
+authors:
+  - family-names: Silver
+    given-names: "David H."
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+    affiliation: Remiza
+repository-code: "https://github.com/silverdavi/hadamard-matrices"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-28"

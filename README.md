@@ -1,0 +1,44 @@
+# Explicit Hadamard matrices at open orders
+
+Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026).
+
+| Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
+|---:|---|---|---|---|
+| `3452` | `4 × 863` | [`orders/3452/H3452.txt.gz`](orders/3452/H3452.txt.gz) | `45d381ae315ef710` | [Paper & full certificate](https://github.com/silverdavi/hadamard-3452) · [Zenodo](https://doi.org/10.5281/zenodo.25674784) · Submitted to *J. Combin. Des.* |
+| `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix & verifiers only; construction note forthcoming |
+
+These are existence results only and make no claims about matrix inequivalence or priority over unpublished work.
+
+## Verify directly
+
+Requires Python 3.10 or later (standard library only). Check every shipped matrix across both rows and columns:
+
+```bash
+python3 verify.py --all --both
+```
+
+Check a single file:
+
+```bash
+python3 verify.py --both orders/5884/H5884.txt.gz
+```
+
+`verify.py` verifies the $n \times n$ dimensions, the ASCII `+`/`-` alphabet, the uncompressed SHA-256 digest, and that every distinct row pair (and, with `--both`, every distinct column pair) differs in exactly $n/2$ positions.
+
+## Independent C++17 integer check
+
+To verify both $H H^{\mathsf{T}} = n I_n$ and $H^{\mathsf{T}} H = n I_n$ by exact integer dot products without reading Python code:
+
+```bash
+sh run_all.sh
+```
+
+`run_all.sh` checks `SHA256SUMS`, runs `verify.py --all --both`, compiles `verify_dense.cpp` (`c++ -O3 -std=c++17`), and runs it on every matrix decompressed to a temporary directory.
+
+## File format
+
+Each `orders/<n>/H<n>.txt.gz` decompresses to $n$ lines of $n$ ASCII `+` ($+1$) and `-` ($-1$) characters terminated by LF (`\n`). Full SHA-256 digests are listed in each order's `README.md`, and archive checksums are in `SHA256SUMS`.
+
+## Use of AI
+
+AI coding and math agents assisted with the searches that produced these matrices and wrote the verification scripts and documentation. Every matrix in this repository passes independent deterministic checks on both $H H^{\mathsf{T}}$ and $H^{\mathsf{T}} H$, and the author reviewed the files before publication.
