@@ -1,5 +1,7 @@
 # Explicit Hadamard matrices at open orders
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729731.svg)](https://doi.org/10.5281/zenodo.25729731)
+
 Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026).
 
 | Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
