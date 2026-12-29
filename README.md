@@ -6,8 +6,9 @@ Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{
 
 | Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
 |---:|---|---|---|---|
-| `3452` | `4 × 863` | [`orders/3452/H3452.txt.gz`](orders/3452/H3452.txt.gz) | `45d381ae315ef710` | [Paper & full certificate](https://github.com/silverdavi/hadamard-3452) · [Zenodo](https://doi.org/10.5281/zenodo.25674784) · Submitted to *J. Combin. Des.* |
-| `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix & verifiers only; construction note forthcoming |
+| `3452` | `4 × 863` | [`orders/3452/H3452.txt.gz`](orders/3452/H3452.txt.gz) | `45d381ae315ef710` | [Paper & full certificate](https://github.com/silverdavi/hadamard-3452) · [Lean 4 proof](https://github.com/silverdavi/hadamard-3452-palomar) · [Zenodo](https://doi.org/10.5281/zenodo.25674784) |
+| `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix |
+| `6284` | `4 × 1571` | [`orders/6284/H6284.txt.gz`](orders/6284/H6284.txt.gz) | `cdbf376e34f63840` | Normalized matrix |
 
 These are existence results only and make no claims about matrix inequivalence or priority over unpublished work.
 

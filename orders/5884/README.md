@@ -7,7 +7,6 @@ Explicit real Hadamard matrix $H \in \{-1, 1\}^{5884 \times 5884}$ with $H H^{\m
 - **Form:** Normalized (row 0 and column 0 are all `+1`).
 - **File:** `H5884.txt.gz` (5,884 lines of 5,884 ASCII `+`/`-` signs with LF endings when decompressed)
 - **SHA-256 (uncompressed `H5884.txt`):** `1b30357152e362b25174298f214dae68ab2bbf26b8814ea3d252f614eb8c7463`
-- **Construction note:** Forthcoming.
 
 ## Verify
 
