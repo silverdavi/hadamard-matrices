@@ -8,11 +8,28 @@ Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{
 |---:|---|---|---|---|
 | `3452` | `4 × 863` | [`orders/3452/H3452.txt.gz`](orders/3452/H3452.txt.gz) | `45d381ae315ef710` | [Paper & full certificate](https://github.com/silverdavi/hadamard-3452) · [Lean 4 proof](https://github.com/silverdavi/hadamard-3452-palomar) · [Zenodo](https://doi.org/10.5281/zenodo.25674784) |
 | `3628` | `4 × 907` | [`orders/3628/H3628.txt.gz`](orders/3628/H3628.txt.gz) | `2200285f17af8a1d` | Normalized matrix |
+| `3788` | `4 × 947` | [`orders/3788/H3788.txt.gz`](orders/3788/H3788.txt.gz) | `56919c8f1b527d23` | Normalized matrix |
 | `4348` | `4 × 1087` | [`orders/4348/H4348.txt.gz`](orders/4348/H4348.txt.gz) | `0f9b645f121e0e18` | Normalized matrix |
 | `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix |
 | `6284` | `4 × 1571` | [`orders/6284/H6284.txt.gz`](orders/6284/H6284.txt.gz) | `cdbf376e34f63840` | Normalized matrix |
 
 These are existence results only and make no claims about matrix inequivalence or priority over unpublished work.
+
+## Binary Legendre pairs
+
+Verified binary Legendre pairs $(A, B) \in \{-1, 1\}^{\ell} \times \{-1, 1\}^{\ell}$ with $\sum A = \sum B = 1$ and $\operatorname{PAF}_A(s) + \operatorname{PAF}_B(s) = -2$ for all $1 \le s < \ell$, producing bordered two-circulant Hadamard matrices of order $2\ell + 2$:
+
+| Length | Factorization | Hadamard order | File | SHA-256 (prefix) | Notes |
+|---:|---|---:|---|---|---|
+| `169` | `13²` | `340` | [`legendre-pairs/169/profile05_AB.txt`](legendre-pairs/169/profile05_AB.txt) | `24402eef43e5eb02` | `H_3 + swap(99)`, Profile 5 |
+| `169` | `13²` | `340` | [`legendre-pairs/169/profile16_AB.txt`](legendre-pairs/169/profile16_AB.txt) | `84d3910d82622d67` | `H_3 + swap(99)`, Profile 16 |
+| `195` | `3 × 5 × 13` | `392` | [`legendre-pairs/195/AB.txt`](legendre-pairs/195/AB.txt) | `ba66f2b3b275c0c0` | `C_2² × C_3`-invariant |
+
+Verify all Legendre pairs and their bordered Hadamard matrices with Python 3.10+ (standard library only):
+
+```bash
+python3 verify_lp.py --all
+```
 
 ## Verify directly
 

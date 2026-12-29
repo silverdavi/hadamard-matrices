@@ -20,4 +20,7 @@ for gz in orders/*/H*.txt.gz; do
   rm -f "$TMPDIR_WORK/$base"
 done
 
+echo "==> 4. Verifying binary Legendre pairs with verify_lp.py"
+python3 verify_lp.py --all
+
 echo "ALL CHECKS PASSED."
