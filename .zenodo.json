@@ -3,7 +3,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "description": "Verified real Hadamard matrices at orders listed as open in Table 5 of Egan, Kotsireas, London, and O Cathain (arXiv:2610.27175v3, 13 December 2026), together with standalone Python and C++17 verifiers. Currently includes orders 3452 = 4 * 863, 5884 = 4 * 1471, and 6284 = 4 * 1571.",
+  "description": "Verified real Hadamard matrices at orders listed as open in Table 5 of Egan, Kotsireas, London, and O Cathain (arXiv:2610.27175v3, 13 December 2026), together with standalone Python and C++17 verifiers. Currently includes orders 3452 = 4 * 863, 4348 = 4 * 1087, 5884 = 4 * 1471, and 6284 = 4 * 1571.",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -15,6 +15,7 @@
     "Hadamard matrix",
     "Hadamard conjecture",
     "order 3452",
+    "order 4348",
     "order 5884",
     "order 6284",
     "combinatorial designs"
