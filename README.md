@@ -2,16 +2,16 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729731.svg)](https://doi.org/10.5281/zenodo.25729731)
 
-Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026).
+Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026). Compact algebraic certificates, derivations, and standalone Python builders for orders `3628`, `3788`, `4348`, `5884`, and `6284` are in [`CONSTRUCTIONS.md`](CONSTRUCTIONS.md).
 
 | Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
 |---:|---|---|---|---|
 | `3452` | `4 × 863` | [`orders/3452/H3452.txt.gz`](orders/3452/H3452.txt.gz) | `45d381ae315ef710` | [Paper & full certificate](https://github.com/silverdavi/hadamard-3452) · [Lean 4 proof](https://github.com/silverdavi/hadamard-3452-palomar) · [Zenodo](https://doi.org/10.5281/zenodo.25674784) |
-| `3628` | `4 × 907` | [`orders/3628/H3628.txt.gz`](orders/3628/H3628.txt.gz) | `2200285f17af8a1d` | Normalized matrix |
-| `3788` | `4 × 947` | [`orders/3788/H3788.txt.gz`](orders/3788/H3788.txt.gz) | `56919c8f1b527d23` | Normalized matrix |
-| `4348` | `4 × 1087` | [`orders/4348/H4348.txt.gz`](orders/4348/H4348.txt.gz) | `0f9b645f121e0e18` | Normalized matrix |
-| `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix |
-| `6284` | `4 × 1571` | [`orders/6284/H6284.txt.gz`](orders/6284/H6284.txt.gz) | `cdbf376e34f63840` | Normalized matrix |
+| `3628` | `4 × 907` | [`orders/3628/H3628.txt.gz`](orders/3628/H3628.txt.gz) | `2200285f17af8a1d` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-3628) |
+| `3788` | `4 × 947` | [`orders/3788/H3788.txt.gz`](orders/3788/H3788.txt.gz) | `56919c8f1b527d23` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-3788) |
+| `4348` | `4 × 1087` | [`orders/4348/H4348.txt.gz`](orders/4348/H4348.txt.gz) | `0f9b645f121e0e18` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-4348) |
+| `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-5884) |
+| `6284` | `4 × 1571` | [`orders/6284/H6284.txt.gz`](orders/6284/H6284.txt.gz) | `cdbf376e34f63840` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-6284) |
 
 These are existence results only and make no claims about matrix inequivalence or priority over unpublished work.
 
