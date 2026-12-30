@@ -1,0 +1,23 @@
+\section{Introduction}
+
+The Hadamard conjecture asserts that for every positive integer \(n\) divisible by \(4\), there exists a matrix \(H \in \{-1, 1\}^{n \times n}\) satisfying \(H H^{\T} = H^{\T} H = n I_n\).
+In 2005, Kharaghani and Tayfeh-Rezaie resolved order \(428 = 4 \cdot 107\)~\cite{ktr}.
+In August 2026, Alp\"oge, Voinov, and Reynolds-Haertle announced matrices for order \(668\) and the other eleven open orders below \(2{,}000\)~\cite{hnw}.
+The 13 December 2026 revision of the survey by Egan, Kotsireas, London, and \'O~Cath\'ain~\cite{eklo} lists \tableFiveCount{} orders below \(10{,}000\) as open in its Table~5, and Math74 v78~\cite{london} lists \mathSevenFourCount{} of those as still unknown.
+Order \(3452 = 4 \cdot 863\) was previously constructed using a bordered Goethals--Seidel array of width \(20\) and formalized in Lean~4~\cite{silver3452}.
+
+\begin{theorem}\label{thm:five}
+For each \(n \in \{3628, 3788, 4348, 5884, 6284\}\), there exists a matrix \(H \in \{-1, 1\}^{n \times n}\) satisfying \(H H^{\T} = H^{\T} H = n I_n\).
+\end{theorem}
+
+\Cref{tab:summary} summarizes the five matrices, their algebraic families, and their SHA-256 digests.
+These are existence results only.
+We make no claims about Hadamard inequivalence or priority over unpublished work.
+
+\input{tables/tab_summary}
+
+The rest of this paper is organized around the two construction frameworks.
+\Cref{sec:frameworks} states and proves the general bordered Goethals--Seidel array over an arbitrary finite abelian group and the general affine-plane block construction over \(\AG(2, q)\).
+\Cref{sec:gs} instantiates the bordered Goethals--Seidel method at orders \(3628\), \(3788\), and \(4348\).
+\Cref{sec:ag} instantiates the \(\AG(2, 7)\) method at orders \(5884\) and \(6284\), including the mod-\(5\) obstruction that blocks uniform Walsh-sector energies at order \(6284\).
+\Cref{sec:verification} documents the independent verification pipeline, updates the open-order tally below \(10{,}000\), and notes the remaining limitations.

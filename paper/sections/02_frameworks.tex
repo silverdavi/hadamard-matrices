@@ -1,0 +1,121 @@
+\section{Two general construction frameworks}\label{sec:frameworks}
+
+Every matrix in \cref{thm:five} belongs to one of two block architectures (\cref{fig:families}).
+Both reduce an \(n \times n\) orthogonality condition to a small family of integer identities on a quotient group or a single affine plane.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_families}
+  \caption{\textbf{Two block architectures used across the five constructions.} \textbf{a,} Bordered Goethals--Seidel array of order \(n = 4|G| + w\) over a finite abelian group \(G\). Each block \(A_i\) is group-developed from a sign word \(w_i : G \to \{-1, 1\}\), \(R\) reverses signs on \(G\), and the borders \(D, E\) are pulled back from a quotient \(Q = G/H\) via \(P\). \textbf{b,} Affine-plane block matrix over \(\AG(2, 7)\) of order \(n = 49m + w\). The \(49\) diagonal blocks equal a seed block \(B_0\) (or \(X\)), off-diagonal blocks take the tile \(B_s\) indexed by the slope \(s \in \{0, \dots, 6, \infty\}\) of \(p' - p \in \F_7^2\), and the borders \(Y, Z\) repeat \(49\) times beside the \(w \times w\) corner \(C\). Borders are enlarged relative to cores for legibility.}
+  \label{fig:families}
+\end{figure}
+
+\subsection{Bordered Goethals--Seidel arrays over finite abelian groups}
+
+Let \(G\) be a finite abelian group of order \(m\) written additively, and let \(R \in \{0, 1\}^{m \times m}\) be the reversal permutation \(R_{g, h} = [g + h = 0]\), where \([\cdot]\) is the Iverson bracket.
+For a word \(f : G \to \R\), define its group-developed matrix \(A(f)_{g, h} = f(h - g)\).
+Two group-developed matrices commute, and \(R A(f) R = A(f)^{\T}\).
+Given four words \(f = (f_0, f_1, f_2, f_3)\), define the \(4m \times 4m\) Goethals--Seidel array~\cite{gs}
+\begin{equation}\label{eq:gs_array}
+  K(f) = \begin{pmatrix}
+    A_0 & A_1 R & A_2 R & A_3 R \\
+    -A_1 R & A_0 & A_3^{\T} R & -A_2^{\T} R \\
+    -A_2 R & -A_3^{\T} R & A_0 & A_1^{\T} R \\
+    -A_3 R & A_2^{\T} R & -A_1^{\T} R & A_0
+  \end{pmatrix},
+\end{equation}
+where \(A_i = A(f_i)\).
+By commutativity and \(R A_i R = A_i^{\T}\), every off-diagonal block of \(K(f) K(f)^{\T}\) and \(K(f)^{\T} K(f)\) vanishes, and each diagonal block equals \(\sum_{i=0}^{3} A_i A_i^{\T}\), whose \((g, h)\) entry is the periodic autocorrelation
+\[
+  \PAF_f(h - g) = \sum_{i=0}^{3} \sum_{x \in G} f_i(x) f_i(x + h - g).
+\]
+
+\begin{proposition}[Bordered Goethals--Seidel]\label{prop:bgs}
+Let \(G\) be a finite abelian group of order \(m\), let \(\pi : G \to Q\) be a surjective homomorphism onto a quotient \(Q\) of order \(q\), and let \(r = m/q\).
+Define the \(4m \times 4q\) pullback matrix \(P = I_4 \otimes P_0\) where \((P_0)_{g, z} = [\pi(g) = z]\), so \(P^{\T} P = r I_{4q}\).
+Suppose \(f_0, f_1, f_2, f_3 : G \to \{-1, 1\}\) satisfy
+\begin{equation}\label{eq:bgs_paf}
+  \PAF_f(h) = n [h = 0] - K_Q(\pi(h)) \qquad \text{for all } h \in G,
+\end{equation}
+where \(n = 4m + w\) and \(K_Q : Q \to \Z\) is even and symmetric.
+Let \(\beta_i(z) = \sum_{\pi(g)=z} f_i(g)\) be the fibre sums, let \(N = K(\beta)\) be the \(4q \times 4q\) Goethals--Seidel array of the margin words, and let \(T = I_4 \otimes A(K_Q)\).
+If sign matrices \(D, E \in \{-1, 1\}^{w \times 4q}\) and \(C \in \{-1, 1\}^{w \times w}\) satisfy
+\begin{equation}\label{eq:bgs_border}
+  D^{\T} D = E^{\T} E = T, \qquad
+  D D^{\T} = E E^{\T} = 4q I_w, \qquad
+  C C^{\T} = C^{\T} C = w I_w,
+\end{equation}
+and the cross-cancellation identities \(C D + E N^{\T} = 0\) and \(C^{\T} E + D N = 0\), then
+\[
+  H = \begin{pmatrix} C & E P^{\T} \\ P D^{\T} & K(f) \end{pmatrix} \in \{-1, 1\}^{n \times n}
+\]
+satisfies \(H H^{\T} = H^{\T} H = n I_n\).
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:bgs_paf}, \(K(f) K(f)^{\T} = K(f)^{\T} K(f) = n I_{4m} - P T P^{\T}\).
+Summing entries along fibres of \(\pi\) gives \(K(f) P = P N\) and \(K(f)^{\T} P = P N^{\T}\).
+Direct block multiplication then yields
+\begin{align*}
+  H H^{\T}
+  &= \begin{pmatrix}
+    C C^{\T} + E P^{\T} P E^{\T} & C D P^{\T} + E P^{\T} K(f)^{\T} \\
+    P D^{\T} C^{\T} + K(f) P E^{\T} & P D^{\T} D P^{\T} + K(f) K(f)^{\T}
+  \end{pmatrix} \\
+  &= \begin{pmatrix}
+    (w + 4qr) I_w & (C D + E N^{\T}) P^{\T} \\
+    P (C D + E N^{\T})^{\T} & n I_{4m}
+  \end{pmatrix} = n I_n,
+\end{align*}
+using \(w + 4qr = w + 4m = n\) and \(D^{\T} D = T\).
+The same calculation with \(C^{\T} E + D N = 0\) and \(E^{\T} E = T\) gives \(H^{\T} H = n I_n\).
+\end{proof}
+
+When \(Q = \{0\}\) is trivial, \(K_Q(0) = w\) and~\eqref{eq:bgs_paf} reduces to constant autocorrelation \(-w\) at all nonzero shifts (as in order \(3788\), where \(w = 4\)).
+When \(Q\) is nontrivial, \(K_Q\) may take several values, producing multi-level autocorrelation spectra (as in orders \(3452\), \(3628\), and \(4348\)).
+
+\subsection{Affine-plane block matrices over \texorpdfstring{\(\AG(2, q)\)}{AG(2, q)}}
+
+Let \(q\) be a prime power and let \(\AG(2, q)\) be the affine plane over \(\F_q^2\), which has \(q^2\) points and \(q + 1\) parallel classes (directions) indexed by slopes \(s \in \F_q \cup \{\infty\}\).
+For each direction \(s\), let \(P_s \in \{0, 1\}^{q^2 \times q^2}\) have entry \(1\) when points \(p, p' \in \F_q^2\) lie on the same line of slope \(s\) (including \(p = p'\)).
+Because each line has \(q\) points and two nonparallel lines intersect in exactly one point,
+\begin{equation}\label{eq:plane_proj}
+  P_s^2 = q P_s, \qquad P_s P_t = J_{q^2} \quad (s \ne t), \qquad \sum_{s} P_s = J_{q^2} + q I_{q^2},
+\end{equation}
+where \(J_{q^2}\) is the all-ones matrix.
+On the orthogonal complement \(\mathbf{1}_{q^2}^{\perp}\), the matrices \(P_s / q\) are \(q + 1\) mutually orthogonal projections of rank \(q - 1\) each.
+Since \(1 + (q + 1)(q - 1) = q^2\), they give an orthogonal decomposition \(\R^{q^2} = \R \mathbf{1}_{q^2} \oplus \bigoplus_s V_s\).
+
+\begin{proposition}[Affine-plane lifting]\label{prop:ag}
+Let \(q\) be a prime power and let \(n = q^2 m + w\).
+Suppose \(S = \begin{pmatrix} X & Y \\ Z & C \end{pmatrix} \in \{-1, 1\}^{(m + w) \times (m + w)}\) with \(X \in \{-1, 1\}^{m \times m}\) and \(C \in \{-1, 1\}^{w \times w}\), and let \(B_0, \dots, B_q \in \{-1, 1\}^{m \times m}\) be \(q + 1\) sign matrices (one per direction of \(\AG(2, q)\)).
+Set \(\Delta = X - \sum_{s=0}^{q} B_s\).
+Form the \(n \times n\) sign matrix \(H\) by indexing \(q^2\) interior blocks by \(\F_q^2\), placing \(X\) on the diagonal blocks and \(B_s\) at off-diagonal block \((p, p')\) whose connecting line has direction \(s\), repeating \(Y\) down the right border and \(Z\) across the bottom border, and placing \(C\) in the lower-right corner.
+If
+\begin{equation}\label{eq:ag_cond}
+  \begin{aligned}
+    (\Delta + q B_s)(\Delta + q B_s)^{\T} &= n I_m \qquad (0 \le s \le q), \\
+    A A^{\T} &= n I_{m+w}, \qquad
+    A = \begin{pmatrix} q X - (q - 1) \Delta & q Y \\ q Z & C \end{pmatrix},
+  \end{aligned}
+\end{equation}
+then \(H H^{\T} = H^{\T} H = n I_n\).
+\end{proposition}
+
+\begin{proof}
+The interior array equals \(M = I_{q^2} \otimes \Delta + \sum_{s=0}^{q} P_s \otimes B_s\).
+On each rank-\((q-1)\) subspace \(V_s \subset \mathbf{1}_{q^2}^{\perp}\), the border vector \(\mathbf{1}_{q^2}\) vanishes, \(P_s\) acts as \(q I\), and \(P_t\) (\(t \ne s\)) acts as \(0\), so \(M\) acts as \(\Delta + q B_s\).
+On the unit constant vector \(q^{-1} \mathbf{1}_{q^2}\) coupled with the \(w\)-dimensional border space, \(P_s\) acts as \(q\), so \(M\) acts as \(\Delta + q \sum_s B_s = q X - (q - 1)\Delta\), the right border scales by \(q\) to \(q Y\), the bottom border scales by \(q\) to \(q Z\), and the corner remains \(C\).
+Thus \(H\) is orthogonally similar to \(\operatorname{diag}\bigl(A, \bigoplus_s (I_{q-1} \otimes (\Delta + q B_s))\bigr)\).
+Conditions~\eqref{eq:ag_cond} therefore imply \(H H^{\T} = n I_n\).
+Since \(H\) is square, \(H H^{\T} = n I_n\) also implies \(H^{\T} H = n I_n\).
+\end{proof}
+
+Note that in \cref{prop:ag}, the individual direction blocks \(B_s\) need not themselves be Hadamard matrices.
+Order \(5884\) uses Hadamard tiles \(B_s\), whereas order \(6284\) uses direction blocks whose individual Gram matrices have unequal Walsh-sector energies and cancel only after forming \(\Delta + 7 B_s\).
+
+\begin{remark}[CRT obstruction to affine primality coverage]
+Finite families of constructions that require \(p = (n - w)/4\) or an auxiliary parameter to be prime hit a Chinese Remainder Theorem obstruction against covering every multiple of \(4\).
+For any finite collection of nonconstant affine progressions \(a_i k + b_i\), one can choose residue classes modulo distinct primes that avoid every progression simultaneously.
+Recursive composition laws such as \cref{prop:ag}, which promote small seed matrices to larger prime-power planes \(\AG(2, q)\), remain interesting precisely because they avoid fixing a single arithmetic progression for the prime factor \(p\).
+\end{remark}

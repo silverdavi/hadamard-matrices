@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,enumitem,xcolor,placeins}
+\usepackage[hidelinks,pdftitle={Five explicit Hadamard matrices at open orders below 10,000},pdfauthor={David H. Silver}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalize]{cleveref}
+
+\input{macros}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PAF}{\mathrm{PAF}}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\title{Five explicit Hadamard matrices at open orders below 10,000}
+\author{David H. Silver \\[3pt]
+  {\normalsize Remiza, Poughkeepsie, NY, USA} \\[1pt]
+  {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We construct explicit real Hadamard matrices \(H \in \{-1, 1\}^{n \times n}\) satisfying \(H H^{\T} = H^{\T} H = n I_n\) at orders \(3628 = 4 \cdot 907\), \(3788 = 4 \cdot 947\), \(4348 = 4 \cdot 1087\), \(5884 = 4 \cdot 1471\), and \(6284 = 4 \cdot 1571\).
+All five orders are listed as open in Table~5 of Egan, Kotsireas, London, and \'O~Cath\'ain (\texttt{arXiv:2610.27175v3}, 13 December 2026) and in Math74 v78.
+Combined with order \(3452 = 4 \cdot 863\), these constructions reduce the open count in Math74 v78 below \(10{,}000\) from \mathSevenFourCount{} to \remainingMathSevenFour{}, reduce the count below \(5{,}000\) to \remainingBelowFiveK{} (\(\smallestOpen\) and \(4748\)), and raise the smallest open order to \(\smallestOpen = 4 \cdot \smallestOpenP\).
+Orders \(3628\), \(3788\), and \(4348\) use bordered Goethals--Seidel arrays over finite abelian groups with quotient-pulled borders.
+Orders \(5884\) and \(6284\) use affine-plane block matrices over \(\AG(2, 7)\) with a bordered seed on the diagonal and eight direction blocks on the parallel classes of \(\F_7^2\).
+We state and prove both general frameworks, give the compact certificates and finite correlation identities for each order, and report independent full-matrix integer Gram checks across all \pairsTotal{} distinct row and column pairs.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_frameworks}
+\input{sections/03_bordered_gs}
+\input{sections/04_affine_plane}
+\input{sections/05_verification}
+
+\end{document}

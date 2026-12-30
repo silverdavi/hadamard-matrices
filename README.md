@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729731.svg)](https://doi.org/10.5281/zenodo.25729731)
 
-Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026). Compact algebraic certificates, derivations, and standalone Python builders for orders `3628`, `3788`, `4348`, `5884`, and `6284` are in [`CONSTRUCTIONS.md`](CONSTRUCTIONS.md).
+Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026). The self-contained manuscript with general exposition, proofs, vector figures, and compact certificates is [`paper/five-hadamard-matrices.pdf`](paper/five-hadamard-matrices.pdf); runnable builders are in [`CONSTRUCTIONS.md`](CONSTRUCTIONS.md).
 
 | Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
 |---:|---|---|---|---|
@@ -60,6 +60,16 @@ sh run_all.sh
 ## File format
 
 Each `orders/<n>/H<n>.txt.gz` decompresses to $n$ lines of $n$ ASCII `+` ($+1$) and `-` ($-1$) characters terminated by LF (`\n`). Full SHA-256 digests are listed in each order's `README.md`, and archive checksums are in `SHA256SUMS`.
+
+## Paper
+
+Build [`paper/five-hadamard-matrices.pdf`](paper/five-hadamard-matrices.pdf) from source (requires Python 3.10+ with NumPy/Matplotlib and `latexmk`):
+
+```bash
+python3 scripts/build_metrics.py
+python3 figures/make_figures.py
+cd paper && latexmk -pdf -jobname=five-hadamard-matrices main.tex
+```
 
 ## Use of AI
 

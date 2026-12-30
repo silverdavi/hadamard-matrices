@@ -1,0 +1,93 @@
+\section{Bordered Goethals--Seidel constructions: 3628, 3788, and 4348}\label{sec:gs}
+
+\Cref{fig:spectra}a displays the exact nonzero-shift four-word autocorrelation levels for all three bordered Goethals--Seidel constructions.
+In each case, the finite certificate specifies the core words and border frames explicitly, and \cref{prop:bgs} reduces orthogonality to finite integer checks.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_spectra}
+  \caption{\textbf{Correlation spectra and energy redistribution.} \textbf{a,} Exact nonzero-shift four-word autocorrelation values and shift counts (in parentheses) for the three bordered Goethals--Seidel cores: \(3628\) (\(m = 900\), three levels totaling \(899\) shifts), \(3788\) (\(m = 946\), single level \(-4\) on all \(945\) shifts), and \(4348\) (\(m = 1084\), two levels totaling \(1083\) shifts). The \(h = 0\) peak equals \(4m\) in each case and is omitted. \textbf{b,} Walsh-quaternionic sector energies (sums of squares of the \(32\) coefficients per sector) across the eight directions of \(\AG(2, 7)\) for order \(6284\). Colors encode deviations from the uniform value \(32\) (legend below); every sector column sums to \(256\).}
+  \label{fig:spectra}
+\end{figure}
+
+\subsection{Order \texorpdfstring{\(3628 = 4 \cdot 907\)}{3628 = 4 * 907}}
+
+Take the abelian group \(G = \F_3^2 \times \F_2^2 \times \F_5^2\) of order \(m = 900\) and border width \(w = 28\), giving \(n = 4 \cdot 900 + 28 = 3628\).
+Label \(g = (z, b, f) \in G\) by \(100z + 25b + f\), where \(z = j + 3k\) (\(j, k \in \F_3\)), \(b \in \{0, 1, 2, 3\}\) uses XOR addition, and \(f = x + 5y\) (\(x, y \in \F_5\)).
+Define the order-\(3\) shear and order-\(6\) rotation
+\[
+  A(j, k, b) = (j, k + j, \sigma(b)), \quad \sigma = (1\ 2\ 3),
+  \qquad
+  R(x, y) = (-y, x + y).
+\]
+Then \(R^3 = -I\) on \(\F_5^2\).
+Take a sign function \(U\) invariant under \(A\) and \(R\), and a sign function \(V\) invariant under \(A\) and \(-I\).
+The discovery-order quadruple is \((U, V, V \circ R, V \circ R^2)\), so \(R\) fixes the first word and cycles the other three.
+Because \(A\) has \(14\) orbits on \(\F_3^2 \times \F_2^2\), \(R\) has \(5\) orbits on \(\F_5^2\), and \(-I\) has \(13\) orbits on \(\F_5^2\), the entire core fits in \(14(5 + 13) = 252\) bits.
+Swapping the first two words puts the quadruple into matrix order for the border in \cref{tab:cert3628}.
+
+The projection \(\pi : G \to Q = \F_3^2\) keeps the first plane (\(r = 100\)).
+The fibre sums are \((8, -12, 8, 4, -12, 8, 4, -12, 8)\) for \(U\) and \((4, -2, 0, 2, -2, 0, 2, -2, 0)\) for each copy of \(V\).
+The four-word autocorrelation satisfies~\eqref{eq:bgs_paf} with \(K_Q(z) = 4(9[z = 0] - 3[j = 0] + 1)\), giving exact nonzero-shift values \(-28\) (\shiftCountThirtySixA{} shifts), \(-4\) (\shiftCountThirtySixB{} shifts), and \(+8\) (\shiftCountThirtySixC{} shifts), as plotted in \cref{fig:spectra}a.
+The \(28 \times 36\) border strips \(D, E\) and \(28 \times 28\) corner \(C\) in \cref{tab:cert3628} satisfy~\eqref{eq:bgs_border} and both cross identities, proving existence at order \(3628\).
+The same 252-bit orbit format also works on the cyclic group \(\Z/9\Z \times \F_2^2 \times \F_5^2\) via \(z \mapsto 4z \bmod 9\), because \(4(j + 3k) \equiv j + 3(k + j) \pmod{9}\).
+
+\input{tables/tab_cert_3628}
+
+\subsection{Order \texorpdfstring{\(3788 = 4 \cdot 947\)}{3788 = 4 * 947}}
+
+Take \(G = \Z/946\Z\) with \(m = 946 = 2 \cdot 11 \cdot 43\) and border width \(w = 4\), giving \(n = 4 \cdot 946 + 4 = 3788\).
+Because the quotient \(Q = \{0\}\) is trivial, \cref{prop:bgs} requires word sums \((2, 0, 0, 0)\) and constant autocorrelation \(\PAF_f(s) = -4\) on all \shiftCountThirtySeven{} nonzero shifts (\cref{fig:spectra}a).
+The width-\(4\) border uses
+\[
+  U = \begin{pmatrix}
+    1 & 1 & 1 & 1 \\
+    -1 & 1 & 1 & -1 \\
+    -1 & -1 & 1 & 1 \\
+    -1 & 1 & -1 & 1
+  \end{pmatrix},
+\]
+with corner \(C = U^{\T}\) and each entry of \(U\) repeated \(946\) times across its border rectangle.
+
+By the Chinese remainder theorem, write \(t \bmod 946\) as \((p, y, z)\) with \(p = t \bmod 2\), \(y = t \bmod 11\), and \(z\) indexing the \(15\) orbits of the order-\(3\) subgroup \(\langle 6 \rangle = \{1, 6, 36\} \le \F_{43}^*\) ordered as \(\{0\}\), the orbits of \((1, 2, 3, 4, 5, 9, 10)\), and their negatives in the same order.
+\Cref{tab:cert3788} gives the complete \(16 \times 15\) integer matrix \(a_{r, z}\).
+For word \(i \in \{0, 1, 2, 3\}\), let \(\sigma_p = 1 - 2p\), \(\ell = a_{2i+p, z}\), and \(c = a_{8+i, z} + \sigma_p a_{12+i, z}\).
+Every fibre satisfies \(|\ell| \in \{1, 9, 11\}\) and \(|c| = 2[|\ell| = 1]\).
+Putting \(b = [\ell > 5] - [\ell < -5]\), define
+\[
+  f_i(t) = \sigma_p \cdot \begin{cases}
+    \ell - 10 b, & y = 0, \\
+    b + \left(\frac{y}{11}\right) \frac{c}{2}, & y \ne 0,
+  \end{cases}
+\]
+where \(\left(\frac{y}{11}\right)\) is the Legendre symbol modulo \(11\).
+Direct evaluation confirms that all entries lie in \(\{-1, 1\}\), the word sums are \((2, 0, 0, 0)\), and \(\PAF_f(s) = -4\) for all \(1 \le s \le 945\).
+The core was found via a 42-placement Walsh \((U, V)\) XOR join over \(C_5 \times C_3\) with complementary \(V\)-sums \((-24, 19, 1, 3)\).
+
+\input{tables/tab_cert_3788}
+
+\subsection{Order \texorpdfstring{\(4348 = 4 \cdot 1087\)}{4348 = 4 * 1087}}
+
+Take \(G = J \times \F_{271}\) with \(J = C_2^2\), \(m = 1084\), and border width \(w = 12\), giving \(n = 4 \cdot 1084 + 12 = 4348\).
+The element \(6\) is primitive modulo \(271\), and \(\omega = 6^{18} = 90\) has order \(15\) in \(\F_{271}^*\).
+We impose an order-\(15\) multiplier that acts trivially on \(J\), cycles the first three words via \(\omega\), and fixes the fourth word.
+Because every \(j \in J\) is fixed, the four Walsh layers indexed by \(t \in \{0, 1, 2, 3\}\) (with character \(\chi_t(j) = (-1)^{\mathrm{popcount}(t \,\&\, j)}\)) decouple completely and can be searched independently before joining by XOR.
+
+Each layer is encoded by a pair of integers \((a_t, b_t)\) in \cref{tab:cert4348}.
+Writing \(\varepsilon(x, r) = 1 - 2\bigl(\lfloor x / 2^r \rfloor \bmod 2\bigr)\), set
+\[
+  A_t(6^k) = \varepsilon(a_t, k \bmod 54), \qquad
+  B_t(6^k) = \varepsilon(b_t, k \bmod 9)\,(-1)^{\lfloor k/9 \rfloor + [t = 3]},
+\]
+with origin values \(A_t(0) = -1\) for \(t = 0\) and \(+1\) otherwise, and \(B_t(0) = 2\) for \(t = 0\) and \(0\) otherwise.
+The four layer sequences are \((A_t(z), A_t(\omega z), A_t(\omega^2 z), B_t(z))\).
+Inverting the Walsh transform over \(J\) gives sums \(\pm 2\) before dividing by \(2\) (except at \(B(0)\), where all four entries are \(+1\)), producing four binary words with \(J\)-fibre margins \((11, 9, 9, 9)\) three times and \((1, 1, 1, 1)\) once.
+
+Each layer satisfies \(\sum_{i=0}^{2} R(A_t, \omega^i h) + R(B_t, h) = 1087[h = 0] - 4[t \ne 0]\), which reduces by \(\omega\)-invariance and inversion to nine representative lags \(h = 6^0, \dots, 6^8\).
+Inverting over \(J\) gives \(\PAF_f(0, 0) = 4336\), \(\PAF_f(0, h) = -12\) for all \shiftCountFortyThreeA{} nonzero \(h \in \F_{271}\), and \(\PAF_f(j, h) = +4\) for all \shiftCountFortyThreeB{} shifts with \(j \ne 0\) (\cref{fig:spectra}a).
+The border frames \(D, E \in \{-1, 1\}^{12 \times 16}\) in \cref{tab:cert4348} are balanced on each \(4\)-entry \(J\)-block with row Gram \(16 I_{12}\).
+The \(12 \times 12\) corner is \(C = -E K_J^{\T} D^{\T} / 16\), where \(K_J\) replaces the four words in the Goethals--Seidel sign table by \(2I_4, 2I_4, 2I_4, 0\).
+All entries of \(C\) lie in \(\{-1, 1\}\), and \cref{prop:bgs} gives \(H H^{\T} = H^{\T} H = 4348 I_{4348}\).
+
+\input{tables/tab_cert_4348}
+\FloatBarrier

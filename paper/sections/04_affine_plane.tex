@@ -1,0 +1,73 @@
+\section{Affine-plane constructions over \texorpdfstring{\(\AG(2, 7)\)}{AG(2, 7)}: 5884 and 6284}\label{sec:ag}
+
+Both remaining orders apply \cref{prop:ag} over \(\F_7^2\) (\(q = 7\), \(q^2 = 49\) interior blocks, \(8\) direction tiles indexed by slopes \(0, \dots, 6, \infty\)).
+
+\subsection{Order \texorpdfstring{\(5884 = 4 \cdot 1471\)}{5884 = 4 * 1471}}
+
+Set \(m = 120\) and \(w = 4\), so \(n = 49 \cdot 120 + 4 = 5884\).
+All nine blocks are Goethals--Seidel arrays~\eqref{eq:gs_array} over \(G = \Z/30\Z\): the diagonal block is \(B_0 = K(u)\), and the eight direction tiles are \(B_j = K(v_j)\) for \(j = 1, \dots, 8\).
+\Cref{tab:cert5884} lists all \(36\) words as 30-bit hexadecimal masks (324 bytes total), with bit \(t\) least-significant-first encoding \(+1\) if set and \(-1\) otherwise.
+
+Write \(\sigma(x)_i = \sum_{t=0}^{29} x_i(t)\) and \(A(x)_s = \PAF_x(s)\) for a quadruple \(x\) of length-\(30\) integer words.
+Let \(d = u - \sum_{j=1}^{8} v_j\), so \(\Delta = K(d)\).
+Direct substitution of \cref{tab:cert5884} checks all \(30\) shifts:
+\begin{align*}
+  \sigma(u) = \sigma(d) &= (2, 0, 0, 0), \\
+  A(u) &= 124 \delta_0 - 4 \mathbf{1}, \\
+  A(d) &= 144 \delta_0 - 140 \delta_{15}, \\
+  A(v_j) &= 120 \delta_0 \qquad (1 \le j \le 8), \\
+  A(d + 7 v_j) &= 5884 \delta_0 \qquad (1 \le j \le 8),
+\end{align*}
+where \(\delta_s\) is the unit impulse at shift \(s\).
+Each \(B_j\) is therefore itself a Hadamard matrix of order \(120\).
+For the border, put \(U = I_4 \otimes \mathbf{1}_{30}\), \(W = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\bigr)^{\otimes 2}\), \(Y = U W\), \(Z = (J_4 - 2 I_4) U^{\T}\), and \(C = W \operatorname{diag}(-1, 1, 1, 1)\).
+Because \(B_0 U = 2U\) and \(\sum_{j=1}^{8} B_j U = 0\), we obtain \(B_0 B_0^{\T} = 124 I_{120} - 4 U U^{\T}\), \(Y Y^{\T} = 4 U U^{\T}\), \(Z Z^{\T} = 120 I_4\), \(C C^{\T} = 4 I_4\), and \(Y C^{\T} = -B_0 Z^{\T}\).
+Hence the seed \(S = \bigl(\begin{smallmatrix} B_0 & Y \\ Z & C \end{smallmatrix}\bigr)\) is Hadamard of order \(124\), and the constant-vector matrix \(A\) in~\eqref{eq:ag_cond} satisfies \(A A^{\T} = 5884 I_{124}\).
+By \cref{prop:ag}, \(H H^{\T} = H^{\T} H = 5884 I_{5884}\).
+
+The search decomposed each length-\(30\) word into its alternating and periodic components modulo \(2\) and solved the alternating equations exactly by eight-list matching before closing the periodic signs through a 22-bit binary linear quotient.
+
+\input{tables/tab_cert_5884}
+
+\subsection{Order \texorpdfstring{\(6284 = 4 \cdot 1571\)}{6284 = 4 * 1571}}
+
+Set \(m = 128\) and \(w = 12\), so \(n = 49 \cdot 128 + 12 = 6284\).
+Unlike order \(5884\), the blocks \(X\), \(\Delta\), and \(B_0, \dots, B_7 \in \{-1, 1\}^{128 \times 128}\) are developed from integer tensors \(T, D, V_0, \dots, V_7\) of shape \(8 \times 4 \times 4\) satisfying \(T - D = \sum_{s=0}^{7} V_s\) using a Walsh--quaternionic rule over \(\F_2^4\).
+
+Let \(W_k(i, j) = (-1)^{\mathrm{popcount}(i \,\&\, j)}\) denote the Walsh--Hadamard matrix of order \(k\).
+Apply \(W_4\) to the last axis of a tensor to obtain \(16\) modes indexed by \((\lambda, h)\) with \(0 \le \lambda, h < 4\).
+At each mode, split the eight coordinates into two quaternions \(a, b \in \Z^4\) (even and odd positions, ordered as three imaginary parts followed by the scalar).
+Write \(L(a)\) and \(R(b)\) for the left and right quaternion multiplication matrices, and form
+\[
+  M_{\lambda, h} = \begin{cases}
+    \begin{pmatrix} L(a) & L(b) \\ L(b) & L(a) \end{pmatrix}, & \lambda = 0, \\[6pt]
+    \begin{pmatrix} L(a) & R(b) \\ R(b)^{\T} & -L(a)^{\T} \end{pmatrix}, & \lambda \ne 0.
+  \end{cases}
+\]
+Because left and right quaternion multiplications commute, the \(\lambda \ne 0\) block satisfies \(M_{\lambda, h} M_{\lambda, h}^{\T} = (\|a\|^2 + \|b\|^2) I_8\); the \(\lambda = 0\) block splits into \(L(a + b)\) and \(L(a - b)\).
+Applying \(W_{16} / 8\) across mode index \(4\lambda + h\) produces \(16\) integer \(8 \times 8\) blocks developed over \(\F_2^4\) by \(u \oplus v\) into a \(128 \times 128\) matrix.
+The border rectangles \(Y, Z\) and \(12 \times 12\) corner \(C\) are determined explicitly from the three marked characters of \(T\) where \(T_{:,0,:} W_8\) matches \((1, 1, 1, 0)^{\T}\).
+Because the full tensor certificate \(T, D, V\) occupies \(3{,}610\) bytes, we omit it from the printed tables; it is reproduced verbatim in \texttt{CONSTRUCTIONS.md} in the companion archive.
+
+\paragraph{Why uniform sector energies fail.}
+Partition the \(128\) coefficients of each direction tensor \(V_s\) into four 32-coefficient Walsh sectors \(\mathrm{S}0, \dots, \mathrm{S}3\), and let the sector energy be the sum of squares of its entries.
+The sum of energies across all eight directions equals \(256\) in every sector, which suggests allocating \(32\) to every cell.
+However, at mode \((\lambda, h) = (2, 3)\), the transform of \(D\) is \(d = (-3, 0, -5, 0, 5, 0, 0, 0)\).
+Writing \(2x\) for the transform of a direction \(V_s\) at that mode and \(\eta = \|x\|^2\), the mixed norm condition \(\|d + 14 x\|^2 = 1571\) reduces to
+\[
+  d \cdot x = 54 - 7\eta, \qquad x_0 + \eta \equiv 2 \pmod{5}.
+\]
+If \(\eta = 8\) in every direction, then \(d \cdot x = -2\) and \(|x_0| \le 2\) force \(x_0 = -1\) for every \(s\), giving \(\sum_s x_0 = -8\).
+Yet the transform of \((T - D)/2\) requires \(\sum_s x_0 = +2\).
+Uniform sector energies are therefore impossible for this frame.
+
+\Cref{fig:spectra}b shows the redistribution that resolves the obstruction:
+directions \(0\) and \(1\) use \((32, 24, 40, 32)\),
+directions \(2\) and \(3\) use \((32, 32, 32, 32)\),
+and directions \(4, 5, 6, \infty\) use \((32, 36, 28, 32)\).
+In mode \((2, 3)\), the eight pairs \((\eta, x_0)\) are two copies of \((10, 2)\), two of \((8, -1)\), and four of \((7, 0)\), which simultaneously achieve total energy \(64\) and sum \(2(2) + 2(-1) + 4(0) = +2\).
+Six of the eight direction matrices \(B_s\) are not individually Hadamard, yet all eight satisfy
+\((\Delta + 7 B_s)(\Delta + 7 B_s)^{\T} = 6284 I_{128}\)
+and \(A A^{\T} = 6284 I_{140}\).
+By \cref{prop:ag}, \(H H^{\T} = H^{\T} H = 6284 I_{6284}\).
+\FloatBarrier
