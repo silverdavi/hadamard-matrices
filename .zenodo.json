@@ -3,7 +3,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "description": "Verified real Hadamard matrices at orders listed as open in Table 5 of Egan, Kotsireas, London, and O Cathain (arXiv:2610.27175v3, 13 December 2026), together with the accompanying manuscript paper/five-hadamard-matrices.pdf (general exposition, proofs, three vector figures, and compact certificates), standalone builders in CONSTRUCTIONS.md, verified binary Legendre pairs of lengths 169 and 195, and standalone Python and C++17 verifiers. Currently includes orders 3452 = 4 * 863, 3628 = 4 * 907, 3788 = 4 * 947, 4348 = 4 * 1087, 5884 = 4 * 1471, and 6284 = 4 * 1571.",
+  "description": "Verified real Hadamard matrices at orders listed as open in Table 5 of Egan, Kotsireas, London, and O Cathain (arXiv:2610.27175v3, 13 December 2026), together with the accompanying manuscript paper/five-hadamard-matrices.pdf (general exposition, proofs, three vector figures, and compact certificates for orders 3628, 3788, 4348, 5884, and 6284), standalone builders in CONSTRUCTIONS.md including the cyclic order-four construction for order 9692, verified binary Legendre pairs of lengths 169 and 195, and standalone Python and C++17 verifiers. Currently includes orders 3452 = 4 * 863, 3628 = 4 * 907, 3788 = 4 * 947, 4348 = 4 * 1087, 5884 = 4 * 1471, 6284 = 4 * 1571, and 9692 = 4 * 2423.",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -20,6 +20,7 @@
     "order 4348",
     "order 5884",
     "order 6284",
+    "order 9692",
     "Legendre pair",
     "length 169",
     "length 195",

@@ -1,6 +1,6 @@
-# Constructions and compact certificates (orders 3628, 3788, 4348, 5884, 6284)
+# Constructions and compact certificates (orders 3628, 3788, 4348, 5884, 6284, 9692)
 
-Self-contained algebraic specifications, compact certificates, and standalone Python builders for five Hadamard matrices in this archive. Order `3452 = 4 * 863` is documented separately at `https://github.com/silverdavi/hadamard-3452` with a Lean 4 formalization at `https://github.com/silverdavi/hadamard-3452-palomar`.
+Self-contained algebraic specifications, compact certificates, and standalone Python builders for six Hadamard matrices in this archive. Order `3452 = 4 * 863` is documented separately at `https://github.com/silverdavi/hadamard-3452` with a Lean 4 formalization at `https://github.com/silverdavi/hadamard-3452-palomar`.
 
 Each builder `build_<n>() -> bytes` emits the direct algebraic array as `n` lines of `n` ASCII `+` (`+1`) and `-` (`-1`) characters terminated by LF (`\n`), total size `n * (n + 1)` bytes. Each output is Hadamard-equivalent (via row/column permutations and sign flips) to the normalized matrix stored in `orders/<n>/H<n>.txt.gz`.
 
@@ -11,6 +11,7 @@ Each builder `build_<n>() -> bytes` emits the direct algebraic array as `n` line
 | `4348` | `4 * 1087` | Bordered GS over `C_2^2 x C_271` (`m = 1084`, `w = 12`) | Python stdlib | `18,909,452` | `f32207741b711236eacbbdb46fb18e91af50308030442b0d8ad2204e2d218136` |
 | `5884` | `4 * 1471` | `AG(2, 7)` block matrix, GS seed `H_124` + 8 `H_120` tiles (`w = 4`) | Python stdlib | `34,627,340` | `ac76527a0e105bb4829809b97154934039fa31bf1c404c67a809ed97f2735641` |
 | `6284` | `4 * 1571` | `AG(2, 7)` block matrix, Walsh-quaternionic `H_140` seed + 8 tiles (`w = 12`) | Python + NumPy | `39,494,940` | `127af7f09f1846c34023b671a12fc33aab067ae671e8fd448b6dbb4117f7e6cf` |
+| `9692` | `4 * 2423` | Bordered GS over `C_4 x C_5 x F_11^2` (`m = 2420`, `w = 12`) | Python + NumPy | `93,944,556` | `8d51a641e06984d860135919f47aca1122df219e8ad0702452c4585797cc1f12` |
 
 ---
 
@@ -535,9 +536,110 @@ def build_6284() -> bytes:
 
 ---
 
+## Order 9692
+
+`9692 = 4 * 2423`.
+
+### Math and ansatz
+
+Goethals-Seidel core of four sign words on `G = C_4 x C_5 x F_11^2` (`m = 2420`) with a width-12 border. Index a point by `(a, t, x, y)` with `y` varying fastest. In the plane use the twelve representatives `(0, -1)` and `(1, s)` for `s = 0..10`. Each punctured line splits into two sets of five points according as the multiplier of its representative is a square or a nonsquare.
+
+Write `z_a` for the four words on slice `a`. The cyclic coordinate gives two real components `X = (z_0 + z_1 + z_2 + z_3)/2` and `U = (z_0 - z_1 + z_2 - z_3)/2` and a conjugate pair represented by `Z = (z_0 - z_2 + i(z_1 - z_3))/2`. The summed periodic autocorrelations are `R(X) = R(Z) = 2423 delta - 4` and `R(U) = 2423 delta`, with conjugation in `R(Z)`. Only `X` distinguishes the two sets on a line. On nine lines the two values of `X` differ in a single entry at `t = 0`. The inverse pairs of signs are `(X + U)/2 ± Re Z` and `(X - U)/2 ± Im Z`.
+
+Equivalently, at a shift `h = (a, t, x, y)` the four-word autocorrelation is `9692 [h = 0] + d_a` with `d = (-12, -4, 4, -4)`. The slice sums of word `j` are `2 [j > 0] [a = 0] + b_j (-1)^a` with `b = (9, -11, -19, -9)`. The builder checks all 2420 shifts and all 16 sums.
+
+Let `E` be the order-9680 Goethals-Seidel array below. The rows of `V` satisfy `-4 (V V^T)_{a,b} = d_{b-a}`. Repeating each row 605 times in each of four diagonal blocks gives `W`. Commutativity of group convolution and reversal by inversion cancel the off-diagonal blocks of `E E^T`, giving `E E^T = 9692 I - 4 W W^T`. The columns of `V` are orthogonal to `(1, -1, 1, -1)`. Inversion interchanges the last two columns, so the slice sums give `E W = 2 W Q R` with the permutation `Q` below.
+
+Take `H = [[E, W Q P], [(W M)^T, K]]`. The Walsh blocks give `M^T M = P P^T = 4 I` and `K K^T = 12 I`. The upper-right block of `H H^T` is `W Q (2 R M + P K^T) = 0`, and the lower-right block is `2420 M^T M + K K^T = 9692 I`.
+
+### Builder (`build_9692`)
+
+Requires NumPy. The 250-byte certificate consists of 25 records of 80 bits each, MSB-first (`1` = `+1`), indexed by word, then `a`, then `t`. The first record is the origin. Each remaining pair gives the square and nonsquare records of one line in the order above.
+
+```python
+def build_9692() -> bytes:
+    import numpy as np
+
+    core_hex = """
+        1d595e559abc9d4ee171
+        bcd5e41c8d8eb22f7eb2 bcd5e41c8d8eb2273ca2
+        10f8dcd23eaff1d95bc1 10f8dcd23eaff1d95bc1
+        a8541f7bb28b4e45831c a8541739a28b4e45831c
+        c63b177d3144857c5eba 421a177d3144857c5eba
+        48a8a18588281d72b82f 48a8a9c798281d72b82f
+        2fafca627b95e3dec2cf 2fafca627b95e3dec2cf
+        d75d387efed728872425 d75d303ceed728872425
+        f5fa4d85db31ac92a124 f5fa4d85db31ac9ae334
+        3a0321a5647985101d4b 3a0321a5647985185f5b
+        1346ead04678dbe0a371 9767ead04678dbe0a371
+        efa9f2438d76542db5d4 6b88f2438d76542db5d4
+        892217ba50827aea6c4b 892217ba50827aea6c4b
+    """
+    bits = np.unpackbits(np.frombuffer(bytes.fromhex(core_hex), dtype=np.uint8))
+    records = 2 * bits.reshape(25, 4, 4, 5).astype(np.int8) - 1
+    index = np.zeros((11, 11), dtype=int)
+    rays = [(0, -1)] + [(1, s) for s in range(11)]
+    for i, (x, y) in enumerate(rays):
+        for k in range(1, 11):
+            index[k*x % 11, k*y % 11] = 1 + 2*i + int(pow(k, 5, 11) != 1)
+    assert np.array_equal(np.bincount(index.ravel()), [1] + [5] * 24)
+    f = records[index].transpose(2, 3, 4, 0, 1).copy()
+    shape = (4, 5, 11, 11)
+    margins = np.outer([9, -11, -19, -9], [1, -1, 1, -1])
+    margins[1:, 0] += 2
+    assert np.array_equal(f.sum(axis=(2, 3, 4)), margins)
+    for h in np.ndindex(shape):
+        corr = (f * np.roll(f, h, axis=(1, 2, 3, 4))).sum(dtype=np.int64)
+        assert corr == 9692 * (not any(h)) + (-12, -4, 4, -4)[h[0]]
+
+    coords = np.indices(shape, dtype=np.int32).reshape(4, -1)
+    delta = np.zeros((2420, 2420), dtype=np.int32)
+    for x, p in zip(coords, shape):
+        delta *= p
+        delta += (x[None, :] - x[:, None]) % p
+    neg = np.ravel_multi_index(tuple(-coords), shape, mode="wrap")
+    A, B, C, D = f.reshape(4, -1)[:, delta]
+
+    def rev(a):
+        return a[:, neg]
+
+    E = np.block([
+        [A,       rev(B),    rev(C),    rev(D)],
+        [-rev(B), A,         rev(D.T), -rev(C.T)],
+        [-rev(C), -rev(D.T), A,         rev(B.T)],
+        [-rev(D), rev(C.T), -rev(B.T),  A],
+    ])
+    V = np.array([[1, 1, 1], [1, 1, -1], [1, -1, -1], [1, -1, 1]])
+    W = np.kron(np.eye(4, dtype=int), np.repeat(V, 605, axis=0))
+    I = np.eye(3, dtype=int)
+    Q = np.kron(np.eye(4, dtype=int), I[[0, 2, 1]])
+    R = np.kron([[0, 1, 1, 1], [-1, 0, 1, -1], [-1, -1, 0, 1], [-1, 1, -1, 0]], I)
+    M = np.zeros((12, 12), dtype=int)
+    for j in range(3):
+        k = (j + 1) % 3
+        M[[j, 3+j, 6+k, 9+k], 4*j:4*j+4] = [
+            [1, 1, 1, 1], [1, -1, 1, -1], [1, 1, -1, -1], [1, -1, -1, 1]
+        ]
+    P = M.copy()
+    P[9:] *= -1
+    K = -(P.T @ R @ M).T // 2
+    eye = np.eye(12, dtype=int)
+    assert np.array_equal(M.T @ M, 4 * eye) and np.array_equal(P @ P.T, 4 * eye)
+    assert np.array_equal(K @ K.T, 12 * eye) and not (2 * R @ M + P @ K.T).any()
+    assert np.array_equal(E @ W, 2 * W @ Q @ R)
+    H = np.block([[E, (W @ Q @ P).astype(np.int8)],
+                  [(W @ M).T.astype(np.int8), K.astype(np.int8)]])
+    assert H.shape == (9692, 9692) and (np.abs(H) == 1).all()
+    return b"".join((44 - row).astype("u1").tobytes() + b"\n" for row in H)
+```
+
+To reproduce the normalized file, apply two successive calls to `permutation(9692)` from one `np.random.RandomState(9692)` to the rows and columns of the direct array, respectively. Multiply each row by its first entry, then each column by its first entry.
+
+---
+
 ## One-shot extraction and verification
 
-Run this against `CONSTRUCTIONS.md` (requires Python 3.10+ and NumPy for `6284` and the matrix Gram check):
+Run this against `CONSTRUCTIONS.md` (requires Python 3.10+ and NumPy for `6284`, `9692`, and the matrix Gram check):
 
 ```python
 import hashlib, re
@@ -550,6 +652,7 @@ EXPECTED = {
     4348: "f32207741b711236eacbbdb46fb18e91af50308030442b0d8ad2204e2d218136",
     5884: "ac76527a0e105bb4829809b97154934039fa31bf1c404c67a809ed97f2735641",
     6284: "127af7f09f1846c34023b671a12fc33aab067ae671e8fd448b6dbb4117f7e6cf",
+    9692: "8d51a641e06984d860135919f47aca1122df219e8ad0702452c4585797cc1f12",
 }
 
 md = Path("CONSTRUCTIONS.md").read_text(encoding="utf-8")

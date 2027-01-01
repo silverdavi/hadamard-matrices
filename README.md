@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729731.svg)](https://doi.org/10.5281/zenodo.25729731)
 
-Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026). The self-contained manuscript with general exposition, proofs, vector figures, and compact certificates is [`paper/five-hadamard-matrices.pdf`](paper/five-hadamard-matrices.pdf); runnable builders are in [`CONSTRUCTIONS.md`](CONSTRUCTIONS.md).
+Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{\mathsf{T}} = H^{\mathsf{T}} H = n I_n$ for orders listed as open in Table 5 of Egan, Kotsireas, London, and Ó Catháin (*Recent progress in the construction of Hadamard matrices*, `arXiv:2610.27175v3`, 13 December 2026). The self-contained manuscript [`paper/five-hadamard-matrices.pdf`](paper/five-hadamard-matrices.pdf) gives proofs, vector figures, and compact certificates for orders 3628, 3788, 4348, 5884, and 6284. [`CONSTRUCTIONS.md`](CONSTRUCTIONS.md) includes runnable builders for these five orders and order 9692.
 
 | Order | Factorization | File | Uncompressed SHA-256 (prefix) | Status / companion |
 |---:|---|---|---|---|
@@ -12,6 +12,7 @@ Verified real Hadamard matrices $H \in \{-1, 1\}^{n \times n}$ satisfying $H H^{
 | `4348` | `4 × 1087` | [`orders/4348/H4348.txt.gz`](orders/4348/H4348.txt.gz) | `0f9b645f121e0e18` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-4348) |
 | `5884` | `4 × 1471` | [`orders/5884/H5884.txt.gz`](orders/5884/H5884.txt.gz) | `1b30357152e362b2` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-5884) |
 | `6284` | `4 × 1571` | [`orders/6284/H6284.txt.gz`](orders/6284/H6284.txt.gz) | `cdbf376e34f63840` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-6284) |
+| `9692` | `4 × 2423` | [`orders/9692/H9692.txt.gz`](orders/9692/H9692.txt.gz) | `f10f467327c09101` | Normalized matrix · [Construction & certificate](CONSTRUCTIONS.md#order-9692) |
 
 These are existence results only and make no claims about matrix inequivalence or priority over unpublished work.
 
@@ -73,4 +74,4 @@ cd paper && latexmk -pdf -jobname=five-hadamard-matrices main.tex
 
 ## Use of AI
 
-AI coding and math agents assisted with the searches that produced these matrices and wrote the verification scripts and documentation. Every matrix in this repository passes independent deterministic checks on both $H H^{\mathsf{T}}$ and $H^{\mathsf{T}} H$, and the author reviewed the files before publication.
+AI coding and math agents assisted with the searches that produced these matrices and wrote the verification scripts and documentation. Every matrix in this repository passes independent deterministic checks on both $H H^{\mathsf{T}}$ and $H^{\mathsf{T}} H$.
